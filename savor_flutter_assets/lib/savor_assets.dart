@@ -1,0 +1,53 @@
+/// Generated Flutter asset paths for the Savor recipe teaching app.
+/// Add the assets/ folder to pubspec.yaml first.
+abstract final class SavorAssets {
+  static const String appIcon1024 = 'assets/branding/app_icon_1024.png';
+  static const String logoHorizontal = 'assets/branding/logo_horizontal.png';
+  static const String onboardingFoodHero = 'assets/branding/onboarding_food_hero.jpg';
+  static const String recipeFeatureBanner = 'assets/branding/recipe_feature_banner.jpg';
+  static const String blueberryMuffins = 'assets/recipes/blueberry_muffins.jpg';
+  static const String burger = 'assets/recipes/burger.jpg';
+  static const String caesarSalad = 'assets/recipes/caesar_salad.jpg';
+  static const String chickenPasta = 'assets/recipes/chicken_pasta.jpg';
+  static const String chickenTeriyakiBowl = 'assets/recipes/chicken_teriyaki_bowl.jpg';
+  static const String chocolateLavaCake = 'assets/recipes/chocolate_lava_cake.jpg';
+  static const String creamyGarlicPasta = 'assets/recipes/creamy_garlic_pasta.jpg';
+  static const String fluffyPancakes = 'assets/recipes/fluffy_pancakes.jpg';
+  static const String fudgyBrownies = 'assets/recipes/fudgy_brownies.jpg';
+  static const String greekSalad = 'assets/recipes/greek_salad.jpg';
+  static const String herbRoastedChicken = 'assets/recipes/herb_roasted_chicken.jpg';
+  static const String honeyGlazedSalmon = 'assets/recipes/honey_glazed_salmon.jpg';
+  static const String mushroomAlfredo = 'assets/recipes/mushroom_alfredo.jpg';
+  static const String pestoPenne = 'assets/recipes/pesto_penne.jpg';
+  static const String spicyArrabbiata = 'assets/recipes/spicy_arrabbiata.jpg';
+  static const String tomatoSoup = 'assets/recipes/tomato_soup.jpg';
+  static const String vegetableFriedRice = 'assets/recipes/vegetable_fried_rice.jpg';
+  static const String veggieOmelette = 'assets/recipes/veggie_omelette.jpg';
+  static const String basil = 'assets/ingredients/basil.png';
+  static const String blackPepper = 'assets/ingredients/black_pepper.png';
+  static const String butter = 'assets/ingredients/butter.png';
+  static const String chili = 'assets/ingredients/chili.png';
+  static const String eggs = 'assets/ingredients/eggs.png';
+  static const String freshParsley = 'assets/ingredients/fresh_parsley.png';
+  static const String garlic = 'assets/ingredients/garlic.png';
+  static const String oliveOil = 'assets/ingredients/olive_oil.png';
+  static const String onion = 'assets/ingredients/onion.png';
+  static const String parmesan = 'assets/ingredients/parmesan.png';
+  static const String tomato = 'assets/ingredients/tomato.png';
+  static const String uncookedSpaghetti = 'assets/ingredients/uncooked_spaghetti.png';
+  static const String step01BoilSpaghetti = 'assets/steps/01_boil_spaghetti.jpg';
+  static const String step02MakeSauce = 'assets/steps/02_make_sauce.jpg';
+  static const String step03TossPasta = 'assets/steps/03_toss_pasta.jpg';
+  static const String step04ServePasta = 'assets/steps/04_serve_pasta.jpg';
+  static const String darkSlate = 'assets/backgrounds/dark_slate.jpg';
+  static const String leafShadow = 'assets/backgrounds/leaf_shadow.jpg';
+  static const String lightMarble = 'assets/backgrounds/light_marble.jpg';
+  static const String peachAbstract = 'assets/backgrounds/peach_abstract.jpg';
+  static const String warmKitchen = 'assets/backgrounds/warm_kitchen.jpg';
+  static const String onboardingCookAndEnjoy = 'assets/illustrations/onboarding/cook_and_enjoy.png';
+  static const String onboardingDiscover = 'assets/illustrations/onboarding/discover.png';
+  static const String onboardingFollowSteps = 'assets/illustrations/onboarding/follow_steps.png';
+  static const String emptyStatesEmptyCart = 'assets/illustrations/empty_states/empty_cart.png';
+  static const String emptyStatesNoFavorites = 'assets/illustrations/empty_states/no_favorites.png';
+  static const String emptyStatesNoRecipes = 'assets/illustrations/empty_states/no_recipes.png';
+}
