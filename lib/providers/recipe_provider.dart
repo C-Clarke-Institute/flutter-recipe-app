@@ -9,6 +9,10 @@ class RecipeProvider extends ChangeNotifier {
   final RecipeService _service;
   final List<Recipe> _recipes = [];
   final Set<int> _favoriteIds = {};
+  final List<int> _cookedIds = [];
+  int selectedTab = 0;
+  bool quickRecipesOnly = false;
+  bool searchVisible = false;
 
   bool isLoading = false;
   String? errorMessage;
@@ -16,26 +20,39 @@ class RecipeProvider extends ChangeNotifier {
   String selectedCategory = 'All';
 
   List<Recipe> get recipes => List.unmodifiable(_recipes);
-  List<Recipe> get favorites => _recipes.where((r) => _favoriteIds.contains(r.id)).toList();
+  List<Recipe> get favorites =>
+      _recipes.where((r) => _favoriteIds.contains(r.id)).toList();
+  List<Recipe> get cookingHistory => _cookedIds
+      .map((id) => _recipes.where((r) => r.id == id).firstOrNull)
+      .whereType<Recipe>()
+      .toList();
 
   List<Recipe> get filteredRecipes => _recipes.where((recipe) {
-        final query = searchQuery.trim().toLowerCase();
-        final matchesSearch = query.isEmpty ||
-            recipe.name.toLowerCase().contains(query) ||
-            recipe.ingredients.any((item) => item.toLowerCase().contains(query));
-        final matchesCategory = selectedCategory == 'All' ||
-            recipe.mealType.any((meal) => meal.toLowerCase() == selectedCategory.toLowerCase());
-        return matchesSearch && matchesCategory;
-      }).toList();
+    final query = searchQuery.trim().toLowerCase();
+    final matchesSearch =
+        query.isEmpty ||
+        recipe.name.toLowerCase().contains(query) ||
+        recipe.ingredients.any((item) => item.toLowerCase().contains(query));
+    final matchesCategory =
+        selectedCategory == 'All' ||
+        recipe.mealType.any(
+          (meal) => meal.toLowerCase() == selectedCategory.toLowerCase(),
+        );
+    return matchesSearch &&
+        matchesCategory &&
+        (!quickRecipesOnly || recipe.totalMinutes <= 30);
+  }).toList();
 
   Future<void> loadRecipes() async {
+    if (isLoading) return;
     isLoading = true;
     errorMessage = null;
     notifyListeners();
     try {
+      final recipes = await _service.fetchRecipes();
       _recipes
         ..clear()
-        ..addAll(await _service.fetchRecipes());
+        ..addAll(recipes);
     } catch (_) {
       errorMessage = 'Recipes are taking a little longer to arrive.';
     } finally {
@@ -51,6 +68,34 @@ class RecipeProvider extends ChangeNotifier {
 
   void selectCategory(String category) {
     selectedCategory = category;
+    notifyListeners();
+  }
+
+  void selectTab(int index) {
+    selectedTab = index;
+    notifyListeners();
+  }
+
+  void openSearch() {
+    searchVisible = true;
+    selectedTab = 1;
+    notifyListeners();
+  }
+
+  void browseCategory(String category) {
+    selectedCategory = category;
+    selectedTab = 1;
+    notifyListeners();
+  }
+
+  void setQuickRecipes(bool value) {
+    quickRecipesOnly = value;
+    notifyListeners();
+  }
+
+  void markCooked(Recipe recipe) {
+    _cookedIds.remove(recipe.id);
+    _cookedIds.insert(0, recipe.id);
     notifyListeners();
   }
 

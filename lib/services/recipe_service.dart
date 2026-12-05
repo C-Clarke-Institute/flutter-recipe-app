@@ -11,7 +11,9 @@ class RecipeService {
   final http.Client _client;
 
   Future<List<Recipe>> fetchRecipes() async {
-    final response = await _client.get(_endpoint);
+    final response = await _client
+        .get(_endpoint)
+        .timeout(const Duration(seconds: 20));
     if (response.statusCode != 200) {
       throw Exception('Recipe service returned ${response.statusCode}');
     }

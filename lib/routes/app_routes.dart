@@ -1,45 +1,73 @@
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
 import '../models/recipe.dart';
-import '../screens/home_shell.dart';
-import '../screens/onboarding_screen.dart';
-import '../screens/recipe_detail_screen.dart';
+import '../providers/cooking_provider.dart';
+import '../screens/cooking_screen.dart';
 import '../screens/explore_screen.dart';
 import '../screens/favorites_screen.dart';
+import '../screens/history_screen.dart';
+import '../screens/home_shell.dart';
+import '../screens/ingredients_screen.dart';
+import '../screens/onboarding_screen.dart';
 import '../screens/profile_screen.dart';
+import '../screens/recipe_detail_screen.dart';
+import '../screens/settings_screen.dart';
+import '../screens/welcome_screen.dart';
 
 abstract final class AppRoutes {
-  static const onboarding = '/';
+  static const welcome = '/';
+  static const onboarding = '/onboarding';
   static const home = '/home';
   static const explore = '/explore';
   static const favorites = '/favorites';
   static const profile = '/profile';
   static const recipe = '/recipe';
+  static const ingredients = '/ingredients';
+  static const cooking = '/cooking';
+  static const history = '/history';
+  static const myRecipes = '/my-recipes';
+  static const settings = '/settings';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
+    Widget page;
     switch (settings.name) {
+      case welcome:
+        page = const WelcomeScreen();
       case onboarding:
-        return MaterialPageRoute(builder: (_) => const OnboardingScreen());
+        page = const OnboardingScreen();
       case home:
-        return MaterialPageRoute(builder: (_) => const HomeShell());
+        page = const HomeShell();
       case explore:
-        return MaterialPageRoute(builder: (_) => const ExploreScreen());
+        page = const Scaffold(body: ExploreScreen());
       case favorites:
-        return MaterialPageRoute(builder: (_) => const FavoritesScreen());
+        page = const Scaffold(body: FavoritesScreen());
       case profile:
-        return MaterialPageRoute(builder: (_) => const ProfileScreen());
-      case recipe:
-        final recipe = settings.arguments;
-        if (recipe is! Recipe) {
-          return _errorRoute('A recipe is required to open this page.');
+        page = const Scaffold(body: ProfileScreen());
+      case history:
+        page = const HistoryScreen();
+      case myRecipes:
+        page = const HistoryScreen(title: 'My Recipes');
+      case AppRoutes.settings:
+        page = const SettingsScreen();
+      case recipe || ingredients || cooking:
+        final data = settings.arguments;
+        if (data is! Recipe) {
+          page = const Scaffold(
+            body: Center(child: Text('This recipe could not be opened.')),
+          );
+        } else if (settings.name == recipe) {
+          page = RecipeDetailScreen(recipe: data);
+        } else {
+          page = ChangeNotifierProvider(
+            create: (_) => CookingProvider(data),
+            child: settings.name == ingredients
+                ? const IngredientsScreen()
+                : const CookingScreen(),
+          );
         }
-        return MaterialPageRoute(builder: (_) => RecipeDetailScreen(recipe: recipe));
       default:
-        return _errorRoute('Page not found.');
+        page = const Scaffold(body: Center(child: Text('Page not found.')));
     }
+    return MaterialPageRoute(settings: settings, builder: (_) => page);
   }
-
-  static MaterialPageRoute<void> _errorRoute(String message) => MaterialPageRoute(
-        builder: (_) => Scaffold(body: Center(child: Text(message))),
-      );
 }
