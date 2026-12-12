@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:recipe/providers/counter_provider.dart';
+import 'package:recipe/providers/theme_provider.dart';
+import 'package:recipe/routes/app_route.dart';
 import 'package:recipe/screens/dashboard_screen.dart';
 import 'package:recipe/screens/explore_screen.dart';
 import 'package:recipe/screens/forget_password_screen.dart';
@@ -8,7 +12,22 @@ import 'package:recipe/screens/otp_screen.dart';
 import 'package:recipe/screens/recipe_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+        providers: [
+          ChangeNotifierProvider(
+            create: ( context) => ThemeProvider(),
+          ),
+          ChangeNotifierProvider(
+            create: ( context) => CounterProvider(),
+          )
+        ],
+      child: MyApp(),
+    )
+
+
+  );
+
 }
 
 class MyApp extends StatelessWidget {
@@ -18,16 +37,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      initialRoute: '/login',
-      routes: {
-        '/' : ( context) => DashboardScreen(),
-        '/explore' : ( context ) => ExploreScreen(),
-        '/recipe' : ( context ) => RecipeScreen(),
-        '/ingrediant' : ( context ) => IngrediantScreen(),
-        '/login' : ( context) => LoginScreen(),
-        '/forget-password' : ( context) => ForgetPasswordScreen(),
-        '/otp' : ( context) => OtpScreen(),
-      },
+      initialRoute: AppRoutes.onboarding,
+      onGenerateRoute: AppRoutes.onGenerateRoute,
       title: 'Flutter Demo',
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
