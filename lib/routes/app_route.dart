@@ -1,7 +1,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:recipe/screens/dashboard_screen.dart';
+import 'package:recipe/screens/explore_screen.dart';
 
+import '../screens/app_shell.dart';
 import '../screens/onboarding_screen.dart';
 
 abstract final class AppRoutes {
@@ -20,7 +22,7 @@ abstract final class AppRoutes {
       case onboarding:
         return MaterialPageRoute(builder: (_) => const OnboardingScreen() );
       case home:
-        return MaterialPageRoute(builder: (_) => const DashboardScreen() );
+        return MaterialPageRoute(builder: (_) => const AppShell() );
       default:
         return _errorRoute('Page not found');
     }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import 'package:recipe/core/network/api_service.dart';
+import 'package:recipe/providers/app_state_provider.dart';
 import 'package:recipe/providers/counter_provider.dart';
 import 'package:recipe/providers/recipe_provider.dart';
 import 'package:recipe/providers/theme_provider.dart';
@@ -34,6 +35,9 @@ void main() {
             ),
           ),
           ChangeNotifierProvider(
+              create: ( context ) => AppStateProvider()
+          ),
+          ChangeNotifierProvider(
             create: ( context) => ThemeProvider(),
           ),
           ChangeNotifierProvider(
@@ -42,7 +46,7 @@ void main() {
           ChangeNotifierProvider(
               create: ( context ) => RecipeProvider(
                 recipeService:  context.read<RecipeService>()
-              ),
+              )..loadPopularRecipe(),
           )
         ],
       child: MyApp(),
