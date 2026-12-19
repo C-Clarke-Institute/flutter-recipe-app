@@ -15,7 +15,8 @@ class RecipeService {
 
   Future<List<Recipe>> fetchPopularRecipe() async {
 
-    final payload =  await _apiService.get('/aws' , queryParameters: {
+    await Future.delayed( const Duration( seconds: 10));
+    final payload =  await _apiService.get('/recipes' , queryParameters: {
       'limit' : '5',
       'sortBy' : 'rating',
       'order': 'desc'
