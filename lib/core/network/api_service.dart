@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:recipe/core/network/api_exception.dart';
 
 class ApiService {
 
@@ -40,13 +41,25 @@ class ApiService {
         request.body = jsonEncode(body);
       }
 
-      final response = await _send(request);
+      final response = await _send(request).timeout( _timeout );
 
       return _handleResponse(response);
 
     } on TimeoutException {
-      print('Error');
-      return null;
+      throw const ApiException(
+          message: 'Request timed out, Please try again',
+          type: ApiErrorType.timeout
+      );
+    } on http.ClientException {
+      throw const ApiException(
+          message: 'Unable to connect to the server',
+          type: ApiErrorType.network
+      );
+    } on FormatException {
+      throw const ApiException(
+          message: 'Invalid response from the server',
+          type: ApiErrorType.invalidResponse
+      );
     }
   }
 
@@ -61,6 +74,33 @@ class ApiService {
       return jsonDecode(utf8.decode( response.bodyBytes));
     }
 
+    throw ApiException(
+        message: _getErrorMessage( statusCode),
+        type: ApiErrorType.http,
+        statusCode: statusCode
+    );
+
+
+  }
+
+  String _getErrorMessage( int statusCode ) {
+
+    switch ( statusCode ) {
+      case 400:
+        return 'Bad Request';
+      case 401:
+        return 'Authentication required';
+      case 403:
+        return 'Access denied';
+      case 404:
+        return 'Resource not found';
+      default:
+        if( statusCode >= 500) {
+          return 'Server error, Please try again later';
+        }
+
+        return 'Request failed ( $statusCode ).';
+    }
 
   }
 

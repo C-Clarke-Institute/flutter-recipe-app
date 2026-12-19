@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:recipe/core/network/api_exception.dart';
 import 'package:recipe/models/recipe.dart';
 import 'package:recipe/services/recipe_service.dart';
 
@@ -33,8 +34,17 @@ class RecipeProvider extends ChangeNotifier {
 
 
   Future<void> loadPopularRecipe() async {
+
+    try {
       final recipes =  await _recipeService.fetchPopularRecipe();
       _popular..clear()..addAll( recipes );
+    } on ApiException catch ( e ) {
+      print( e.toString() );
+    } catch ( e ) {
+      print( e.toString() );
+    } finally {
       notifyListeners();
+    }
+
   }
 }
