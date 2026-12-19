@@ -11,8 +11,13 @@ class RecipeProvider extends ChangeNotifier {
   final RecipeService _recipeService;
 
   List<Recipe> _popular = [];
+  bool _isPopularLoading = false;
+  String? _popularError;
 
   List<Recipe> get popular => _popular;
+
+  bool get isPopularLoading => _isPopularLoading;
+  String? get popularError => _popularError;
 
   List<int> _favourites = [];
   List<int> get favourites => _favourites;
@@ -35,14 +40,21 @@ class RecipeProvider extends ChangeNotifier {
 
   Future<void> loadPopularRecipe() async {
 
+    if ( isPopularLoading ) return;
+
+    _isPopularLoading = true;
+    _popularError = null;
+    notifyListeners();
+
     try {
       final recipes =  await _recipeService.fetchPopularRecipe();
       _popular..clear()..addAll( recipes );
     } on ApiException catch ( e ) {
-      print( e.toString() );
+      _popularError = e.message;
     } catch ( e ) {
-      print( e.toString() );
+      _popularError = 'Something went wrong.';
     } finally {
+      _isPopularLoading = false;
       notifyListeners();
     }
 

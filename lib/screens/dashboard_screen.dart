@@ -5,15 +5,19 @@ import 'package:recipe/providers/counter_provider.dart';
 import 'package:recipe/providers/recipe_provider.dart';
 import 'package:recipe/providers/theme_provider.dart';
 import 'package:recipe/screens/explore_screen.dart';
+import 'package:recipe/widget/recipe_empty.dart';
 
 import '../widget/image_custom_icon.dart';
 import '../widget/popular_recipe.dart';
+import '../widget/recipe_loading.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+
+    final provider = context.watch<RecipeProvider>();
     return SafeArea(
       child: Scaffold(
         body: Padding(
@@ -66,7 +70,15 @@ class DashboardScreen extends StatelessWidget {
                 ],
               ),
               SizedBox( height: 10,),
-              PopularRecipe()
+              if( provider.isPopularLoading )
+                RecipeLoading()
+              else if ( provider.popularError != null && provider.popular.isEmpty )
+                RecipeEmpty( title: 'Error on load recipes', message: provider.popularError!)
+              else if ( provider.popular.isEmpty )
+                RecipeEmpty()
+              else
+                PopularRecipe()
+
             ],
           ),
         ),
