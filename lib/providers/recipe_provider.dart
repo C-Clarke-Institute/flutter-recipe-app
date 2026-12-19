@@ -5,27 +5,11 @@ import 'package:recipe/services/recipe_service.dart';
 
 class RecipeProvider extends ChangeNotifier {
 
-  final RecipeService _service = RecipeService();
+  RecipeProvider({ required RecipeService recipeService }) : _recipeService = recipeService;
 
-  List<Recipe> _popular = [
-    Recipe(
-        id: 1,
-        name: 'Classic Margherita Pizza',
-        image: 'https://cdn.dummyjson.com/recipe-images/1.webp',
-        ingredients: [],
-        instructions: [],
-        rating: 4.6, minutes: 20, servings: 4, mealTypes: ['Dinner'],
-        cuisine: 'Italy'
-    ),
-    Recipe(
-        id: 2,
-        name: 'Vegetarian Stri-Fry',
-        image: 'https://cdn.dummyjson.com/recipe-images/2.webp',
-        ingredients: [],
-        instructions: [],
-        rating: 4.7, minutes: 35, servings: 4, mealTypes: ['Lunch']
-    )
-  ];
+  final RecipeService _recipeService;
+
+  List<Recipe> _popular = [];
 
   List<Recipe> get popular => _popular;
 
@@ -49,7 +33,7 @@ class RecipeProvider extends ChangeNotifier {
 
 
   Future<void> loadPopularRecipe() async {
-      final recipes =  await _service.fetchPopularRecipe();
+      final recipes =  await _recipeService.fetchPopularRecipe();
       _popular..clear()..addAll( recipes );
       notifyListeners();
   }
